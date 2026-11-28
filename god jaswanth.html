@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roll Call: Campus Attendance Intelligence</title>
+<style>
+:root{--bg:#eef2f7;--surf:#fff;--ink:#12213a;--mut:#5c6b84;--line:#d9e1ee;--teal:#0e8a8a;--amb:#d08a14;--red:#c4413a;--okbg:#d9f0ee;--warnbg:#f9ecd0;--badbg:#f8dedb;--blue:#3b5bdb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1426;--surf:#142039;--ink:#e6edf8;--mut:#90a0bb;--line:#243556;--teal:#3fd0c4;--amb:#f0b23f;--red:#f0847c;--okbg:#12383a;--warnbg:#3b3016;--badbg:#42211f;--blue:#8ea2ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1426;--surf:#142039;--ink:#e6edf8;--mut:#90a0bb;--line:#243556;--teal:#3fd0c4;--amb:#f0b23f;--red:#f0847c;--okbg:#12383a;--warnbg:#3b3016;--badbg:#42211f;--blue:#8ea2ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+.hero{background:radial-gradient(circle at 88% 15%,rgba(94,234,212,.38),transparent 42%),radial-gradient(circle at 8% 95%,rgba(129,140,248,.45),transparent 40%),linear-gradient(120deg,#0a1f44 0%,#173a7a 55%,#0e8a8a 100%);color:#fff;padding:26px 20px 0}
+.hero>div{max-width:1150px;margin:auto}
+.hero h1{font-size:32px;letter-spacing:-.02em}
+.hero p{margin:4px 0 16px;color:#c9d8f2;max-width:60ch}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#b9c9e8;font:inherit;font-weight:600;padding:11px 15px;cursor:pointer;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:#fff;border-color:#5eead4;background:rgba(255,255,255,.08);border-radius:8px 8px 0 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{max-width:1150px;margin:auto;padding:20px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;box-shadow:0 1px 2px rgba(10,31,68,.05)}
+.kpi{border-left:5px solid var(--c,var(--teal));background:linear-gradient(135deg,var(--surf) 40%,color-mix(in srgb,var(--c,var(--teal)) 14%,var(--surf)))}
+.kpi b{display:block;font:700 30px/1.1 Georgia,serif}
+.kpi span{color:var(--mut);font-size:13px}
+.card h3{font-size:17px;margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.ok{background:var(--okbg);color:var(--teal)}.warn{background:var(--warnbg);color:var(--amb)}.bad{background:var(--badbg);color:var(--red)}
+.meter{height:7px;background:var(--line);border-radius:4px;min-width:80px;overflow:hidden}.meter i{display:block;height:100%}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;max-width:100%}
+.btn{font:inherit;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.btn.ghost{background:none;color:var(--blue);border:1px solid var(--blue)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--mut);font:inherit;font-weight:700;padding:5px 12px;cursor:pointer}
+.seg button.on.P{background:var(--teal);color:#fff}.seg button.on.L{background:var(--amb);color:#fff}.seg button.on.A{background:var(--red);color:#fff}
+svg text{fill:var(--mut);font:11px system-ui,sans-serif}
+rect.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .7s ease-out}
+@keyframes grow{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){rect.bar{animation:none}}
+.donut{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.lg div{display:flex;gap:8px;align-items:center;font-size:13px;margin:3px 0}.lg i{width:11px;height:11px;border-radius:3px}
+.note{color:var(--mut);font-size:13px}
+.cal{display:flex;flex-wrap:wrap;gap:6px}.cal div{width:56px;height:52px;border-radius:9px;color:#fff;font:700 15px/1.1 system-ui,sans-serif;display:grid;place-content:center;text-align:center}.cal small{font-size:10px;font-weight:600;opacity:.85}
+.heat td{text-align:center;color:#fff;font-weight:700;border:2px solid var(--surf);border-radius:6px}
+.heat td:first-child,.heat th:first-child{text-align:left;color:var(--ink);font-weight:500}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.det label{display:grid;gap:3px;font-size:12px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:8px;font-weight:600}
+[hidden]{display:none!important}
+a{color:var(--blue)}
+html:root:root{color-scheme:dark;--bg:#070b1f;--surf:#101a3a;--ink:#eaf0ff;--mut:#93a1c9;--line:rgba(120,140,220,.24);--teal:#2ef2d0;--amb:#ffb938;--red:#ff5d73;--blue:#8c9aff;--okbg:rgba(46,242,208,.14);--warnbg:rgba(255,185,56,.16);--badbg:rgba(255,93,115,.17)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 20% 25%,rgba(46,242,208,.22),transparent 70%),radial-gradient(35% 40% at 80% 20%,rgba(124,140,255,.30),transparent 70%),radial-gradient(40% 40% at 60% 85%,rgba(255,93,115,.17),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.1)}}
+.hero h1{font-size:46px;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,#5eead4 55%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ecg{width:100%;max-width:520px;height:34px;display:block;margin:-6px 0 12px}
+.ecg polyline{fill:none;stroke:#5eead4;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 6px #2ef2d0);stroke-dasharray:700;animation:ecg 3.2s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:700}to{stroke-dashoffset:-700}}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+.kpi{background:linear-gradient(135deg,rgba(255,255,255,.05),color-mix(in srgb,var(--c,var(--teal)) 20%,transparent));box-shadow:0 0 30px color-mix(in srgb,var(--c,var(--teal)) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .2s}
+.kpi:hover{transform:translateY(-4px)}
+.kpi b{background:linear-gradient(90deg,#fff,var(--c,var(--teal)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:linear-gradient(135deg,#6a7bff,#2ef2d0);color:#06102a;box-shadow:0 4px 18px rgba(46,242,208,.3)}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal);box-shadow:none}
+tbody tr:hover{background:rgba(124,140,255,.09)}
+svg rect.bar{filter:drop-shadow(0 0 7px rgba(46,242,208,.35))}
+svg polyline{filter:drop-shadow(0 0 6px rgba(46,242,208,.55))}
+.arc{filter:drop-shadow(0 0 8px rgba(46,242,208,.6));animation:sweep 1.4s ease-out}
+@keyframes sweep{from{stroke-dasharray:0 999}}
+.rad{transform-origin:150px 150px;animation:pop 1s ease-out;filter:drop-shadow(0 0 8px rgba(46,242,208,.55))}
+@keyframes pop{from{transform:scale(.1);opacity:0}}
+.pod{display:flex;gap:10px;align-items:flex-end;justify-content:center;padding-top:8px}
+.pod div{display:flex;flex-direction:column;align-items:center;flex:0 1 170px;text-align:center}
+.pod b{font-size:14px}.pod span{color:var(--teal);font-weight:700;margin-bottom:6px}
+.pod i{width:100%;border-radius:12px 12px 0 0;font:700 46px Georgia,serif;font-style:normal;color:rgba(0,0,0,.45);display:grid;place-content:center;transform-origin:bottom;animation:rise .9s ease-out;box-shadow:0 0 26px rgba(255,255,255,.12)}
+@keyframes rise{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){body::before,.ecg polyline,.arc,.rad,.pod i{animation:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div>
+<h1>Roll Call</h1>
+<p>Campus attendance intelligence for every subject and its faculty. Track attendance, follow up on absentees and spot risk early.</p><svg class="ecg" viewBox="0 0 600 50" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,25 90,25 110,25 125,6 140,44 155,14 168,25 300,25 320,25 335,6 350,44 365,14 378,25 600,25"/></svg>
+<nav role="tablist" id="tabs"></nav>
+</div></div>
+<main id="view"></main>
+<div class="toast" id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s);
+const SUBJ=['ECE','CSE','DS','IoT','Generative AI','Mathematics','IKS','Quantum Computing','CSS','HTML','Python','French','C Language'];
+const SHORT={'Generative AI':'Gen AI','Mathematics':'Maths','Quantum Computing':'Quantum','C Language':'C Lang'};
+const sh=x=>SHORT[x]||x;
+const FAC0={ECE:'Dr. S. Ramesh',CSE:'Dr. K. Lavanya',DS:'Dr. P. Anil Kumar',IoT:'Prof. M. Sneha','Generative AI':'Dr. V. Harish',Mathematics:'Prof. R. Kavitha',IKS:'Dr. N. Srinivas','Quantum Computing':'Dr. A. Prasad',CSS:'Ms. T. Divya',HTML:'Mr. B. Karthik',Python:'Ms. G. Swathi',French:'Mme. L. Fernandez','C Language':'Mr. D. Rajesh'};
+const REASONS=['Sick or health issue','Family matter','Transport problem','Personal work'];
+const KEY='rollcall-v5';
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seed(){
+  const r=rng(5),FN=['Aarav','Diya','Karthik','Meera','Rohan','Sana','Vikram','Ananya','Imran','Priya'],LN=['Reddy','Sharma','Rao','Nair','Gupta','Khan','Singh','Das','Menon','Iyer'],names=Array.from({length:100},(_,i)=>FN[i%10]+' '+LN[Math.floor(i/10)]);
+  const ph=()=>'9'+String(Math.floor(r()*1e9)).padStart(9,'0');
+  const students=names.map((n,i)=>({id:i+1,name:n,roll:'21B91A'+(101+i),year:String(1+i%4),phone:ph(),email:n.split(' ')[0].toLowerCase()+(i+1)+'@college.edu',parent:(i%2?'Mrs. ':'Mr. ')+n.split(' ')[1],pphone:ph(),p:.5+r()*.48}));
+  const dates=[];let d=new Date();
+  while(dates.length<52){if(d.getDay()%6)dates.unshift(fmt(d));d.setDate(d.getDate()-1)}
+  const rec={};
+  dates.forEach((dt,i)=>{const marks={},follow={};
+    students.forEach(s=>{const x=r();marks[s.id]=x<s.p?(r()<.08?'L':'P'):'A';
+      if(marks[s.id]==='A'){const inf=r()<.4?'yes':'no',call=inf==='yes'?'none':['answered','answered','noans','none'][Math.floor(r()*4)];
+        follow[s.id]={inf,call,reason:(inf==='yes'||call==='answered')?REASONS[Math.floor(r()*4)]:'',note:''}}});
+    rec[dt]={subject:SUBJ[i%SUBJ.length],marks,follow}});
+  students.forEach(s=>delete s.p);
+  return{students,rec,nid:names.length+1,thr:75,fac:{...FAC0}};
+}
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DB=null}
+if(!DB||!DB.students)DB=seed();
+DB.fac=DB.fac||{...FAC0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2000)}
+
+/* ---- analysis ---- */
+const dates=()=>Object.keys(DB.rec).sort();
+const gf=(r,id)=>{r.follow=r.follow||{};return r.follow[id]||(r.follow[id]={inf:'no',call:'none',reason:'',note:''})};
+function SS(){return DB.students.map(s=>{let P=0,L=0,A=0;const sub={};SUBJ.forEach(x=>sub[x]={a:0,t:0});
+  dates().forEach(d=>{const r=DB.rec[d],m=r.marks[s.id];if(!m)return;m==='P'?P++:m==='L'?L++:A++;
+    if(sub[r.subject]){sub[r.subject].t++;if(m!=='A')sub[r.subject].a++}});
+  const T=P+L+A,pct=T?(P+L)/T*100:0,t=DB.thr/100;
+  return{...s,P,L,A,T,pct,sub,need:pct>=DB.thr?0:Math.ceil((t*T-(P+L))/(1-t))}})}
+const dayPct=d=>{const v=Object.values(DB.rec[d].marks);return v.length?v.filter(x=>x!=='A').length/v.length*100:0};
+function subjAvg(){return SUBJ.map(l=>{const ds=dates().filter(d=>DB.rec[d].subject===l);return{l:sh(l),full:l,n:ds.length,v:ds.length?ds.reduce((a,d)=>a+dayPct(d),0)/ds.length:0}})}
+function absences(){const o=[];dates().forEach(d=>{const r=DB.rec[d];DB.students.forEach(s=>{if(r.marks[s.id]==='A')o.push({d,r,s,f:gf(r,s.id)})})});return o}
+const fst=f=>f.inf==='yes'?['Informed','ok']:f.call==='answered'?['Parent answered','warn']:f.call==='noans'?['Parent not reachable','bad']:['Not called','bad'];
+const cls=p=>p>=DB.thr?'ok':p>=DB.thr-10?'warn':'bad';
+const lab=p=>p>=DB.thr?'Safe':p>=DB.thr-10?'Watch':'At risk';
+const grad=p=>p>=DB.thr?'url(#gO)':p>=DB.thr-10?'url(#gW)':'url(#gB)';
+const colr=p=>p>=DB.thr?'var(--teal)':p>=DB.thr-10?'var(--amb)':'var(--red)';
+
+/* ---- charts (inline SVG) ---- */
+const DEFS=`<defs><linearGradient id="gO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--teal)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--amb)"/><stop offset="1" style="stop-color:#e8683a"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--red)"/><stop offset="1" style="stop-color:#8d2a4a"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--teal);stop-opacity:.45"/><stop offset="1" style="stop-color:var(--teal);stop-opacity:0"/></linearGradient></defs>`;
+function barChart(items,h=200){
+  const n=items.length,w=Math.max(300,n*54),b=26,pad=20,y=v=>h-b-(h-b-pad)*v/100,sl=(w-40)/n;
+  let o=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Attendance bar chart">${DEFS}`;
+  [0,50,100].forEach(g=>o+=`<line x1="28" x2="${w}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="0" y="${y(g)+4}">${g}</text>`);
+  items.forEach((it,i)=>{const x=36+i*sl,bw=sl-10;
+    o+=`<rect class="bar" x="${x}" y="${y(it.v)}" width="${bw}" height="${h-b-y(it.v)}" rx="5" fill="${grad(it.v)}"><title>${esc(it.full||it.l)}: ${it.v.toFixed(1)}%</title></rect><text x="${x+bw/2}" y="${y(it.v)-5}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${it.v.toFixed(0)}</text><text x="${x+bw/2}" y="${h-10}" text-anchor="middle">${esc(it.l)}</text>`});
+  return o+`<line x1="28" x2="${w}" y1="${y(DB.thr)}" y2="${y(DB.thr)}" stroke="var(--amb)" stroke-dasharray="5 4"/></svg>`;
+}
+function lineChart(vals,labels,h=200){
+  const w=Math.max(380,vals.length*26),pad=22,b=24,x=i=>34+i*((w-46)/Math.max(1,vals.length-1)),y=v=>h-b-(h-b-pad)*v/100;
+  const pts=vals.map((v,i)=>x(i)+','+y(v)).join(' ');
+  let o=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Daily attendance trend">${DEFS}`;
+  [0,50,100].forEach(g=>o+=`<line x1="30" x2="${w}" y1="${y(g)}" y2="${y(g)}" stroke="var(--line)"/><text x="0" y="${y(g)+4}">${g}</text>`);
+  o+=`<polygon points="${x(0)},${h-b} ${pts} ${x(vals.length-1)},${h-b}" fill="url(#gA)"/><line x1="30" x2="${w}" y1="${y(DB.thr)}" y2="${y(DB.thr)}" stroke="var(--amb)" stroke-dasharray="5 4"/><polyline fill="none" stroke="var(--teal)" stroke-width="3" stroke-linejoin="round" points="${pts}"/>`;
+  vals.forEach((v,i)=>{o+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--surf)" stroke="var(--teal)" stroke-width="2"><title>${labels[i]}: ${v.toFixed(0)}%</title></circle>`;if(i%5===0)o+=`<text x="${x(i)}" y="${h-8}" text-anchor="middle">${labels[i].slice(5)}</text>`});
+  return o+'</svg>';
+}
+function donut(sl,center){
+  const tot=sl.reduce((a,s)=>a+s.v,0)||1,R=52,C=2*Math.PI*R;let off=0;
+  let o=`<svg viewBox="0 0 150 150" width="150" height="150" role="img"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--line)" stroke-width="20"/>`;
+  sl.forEach(s=>{const len=s.v/tot*C;o+=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${s.c}" stroke-width="20" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)"><title>${s.l}: ${s.v}</title></circle>`;off+=len});
+  o+=`<text x="75" y="81" text-anchor="middle" style="font:700 21px Georgia,serif;fill:var(--ink)">${center}</text></svg>`;
+  return `<div class="donut">${o}<div class="lg">${sl.map(s=>`<div><i style="background:${s.c}"></i>${s.l} <b>${s.v}</b></div>`).join('')}</div></div>`;
+}
+
+function countBars(st){
+  const L=['Under 50','50s','60s','70s','80s','90+'],c=L.map(()=>0);
+  st.forEach(s=>{c[Math.max(0,Math.min(5,Math.floor(s.pct/10)-4))]++});
+  const w=420,h=200,b=26,m=Math.max(1,...c),sl=(w-20)/6;
+  let o=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Number of students per attendance band">${DEFS}`;
+  c.forEach((n,i)=>{const bh=(h-b-30)*n/m,x=14+i*sl,mid=45+i*10;
+    o+=`<rect class="bar" x="${x}" y="${h-b-bh}" width="${sl-10}" height="${bh}" rx="5" fill="${grad(mid)}"><title>${L[i]}: ${n} students</title></rect><text x="${x+(sl-10)/2}" y="${h-b-bh-5}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${n}</text><text x="${x+(sl-10)/2}" y="${h-10}" text-anchor="middle">${L[i]}</text>`});
+  return o+'</svg>';
+}
+function gauge(v){
+  const C=Math.PI*80,len=C*Math.min(100,v)/100;
+  return `<svg viewBox="0 0 200 125" style="width:100%;max-width:320px;display:block;margin:auto" role="img" aria-label="Average attendance ${v.toFixed(0)} percent"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--red)"/><stop offset=".5" style="stop-color:var(--amb)"/><stop offset="1" style="stop-color:var(--teal)"/></linearGradient></defs><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--line)" stroke-width="16" stroke-linecap="round"/><path class="arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${len} ${C}"/><text x="100" y="92" text-anchor="middle" style="font:700 38px Georgia,serif;fill:var(--ink)">${v.toFixed(1)}%</text><text x="100" y="114" text-anchor="middle">average of ${DB.students.length} students</text></svg>`;
+}
+function radar(items){
+  const n=items.length,cx=150,cy=150,R=88,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*v/100*Math.cos(a),cy+R*v/100*Math.sin(a)]};
+  let o=`<svg viewBox="0 0 300 300" style="width:100%;max-width:380px;display:block;margin:auto" role="img" aria-label="Radar chart of subject attendance"><defs><radialGradient id="rg"><stop offset="0" style="stop-color:var(--teal);stop-opacity:.15"/><stop offset="1" style="stop-color:var(--blue);stop-opacity:.65"/></radialGradient></defs>`;
+  [25,50,75,100].forEach(g=>o+=`<polygon points="${items.map((_,i)=>pt(i,g).join(',')).join(' ')}" fill="none" stroke="var(--line)"/>`);
+  items.forEach((it,i)=>{const [x,y]=pt(i,100),[lx,ly]=pt(i,119);o+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/><text x="${lx}" y="${ly+3}" text-anchor="middle" style="font-size:9px">${esc(it.l)}</text>`});
+  o+=`<polygon class="rad" points="${items.map((it,i)=>pt(i,it.v).join(',')).join(' ')}" fill="url(#rg)" stroke="var(--teal)" stroke-width="2.5"/>`;
+  items.forEach((it,i)=>{const [x,y]=pt(i,it.v);o+=`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--teal)"><title>${esc(it.full)}: ${it.v.toFixed(1)}%</title></circle>`});
+  return o+'</svg>';
+}
+function podium(st){
+  const t=[...st].sort((a,b)=>b.pct-a.pct).slice(0,3),o=[1,0,2],h=[150,190,120],c=['linear-gradient(#e3e9f5,#8393b5)','linear-gradient(#ffe27a,#e0a100)','linear-gradient(#f4be8c,#b8651b)'],m=['2','1','3'];
+  return `<div class="pod">${o.map((k,j)=>t[k]?`<div><b>${esc(t[k].name)}</b><span>${t[k].pct.toFixed(1)}%</span><i style="height:${h[j]}px;background:${c[j]}">${m[j]}</i></div>`:'').join('')}</div>`;
+}
+function countUp(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.querySelectorAll('.kpi b').forEach(el=>{const m=el.textContent.match(/^(\d+(?:\.\d+)?)(.*)$/);if(!m)return;
+    const to=+m[1],dec=(m[1].split('.')[1]||'').length,t0=performance.now();
+    const f=t=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);el.textContent=(to*e).toFixed(dec)+m[2];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})
+}
+/* ---- views ---- */
+const TABS=[['dash','Dashboard'],['mark','Mark attendance'],['abs','Absentees'],['stud','Students'],['subj','Subject analysis'],['risk','Risk and export']];
+let user=null,tab='dash',sort='pct',q='',markDate=null,absDate=null,sel=null;
+const V={};
+function render(){
+  if(!user){$('#tabs').innerHTML='';V.login();return}
+  if(user.role==='student'){$('#tabs').innerHTML='<button role="tab" aria-selected="true">My attendance</button><button id="lo" style="margin-left:auto">Log out</button>';$('#lo').onclick=()=>{user=null;render()};V.me();countUp();return}
+  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-t="${k}">${n}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  $('#tabs').insertAdjacentHTML('beforeend','<button id="lo" style="margin-left:auto">Log out</button>');$('#lo').onclick=()=>{user=null;render()};V[tab]();countUp();
+}
+V.login=()=>{
+  $('#view').innerHTML=`<div class="card" style="max-width:440px;margin:30px auto"><h3 style="font-size:24px">Welcome to Roll Call</h3><p class="note">Log in to see your attendance.</p>
+  <div class="row"><div class="seg" id="rs"><button class="P on" data-r="student">Student</button><button class="P" data-r="faculty">Faculty</button></div></div>
+  <div class="det" style="grid-template-columns:1fr"><label><span id="il">Roll number</span><input id="lu" autocomplete="username"></label><label>Password<input id="lp" type="password" autocomplete="current-password"></label></div>
+  <p class="note" id="er" style="color:var(--red)" hidden></p>
+  <div class="row" style="margin-top:12px"><button class="btn" id="go">Log in</button></div>
+  <p class="note">Demo logins. Student: any roll number from the list, for example ${esc((DB.students[0]||{}).roll||'')}, with password student123. Faculty: username faculty, password admin123.</p></div>`;
+  let role='student';
+  document.querySelectorAll('#rs button').forEach(b=>b.onclick=()=>{role=b.dataset.r;document.querySelectorAll('#rs button').forEach(x=>x.classList.toggle('on',x===b));$('#il').textContent=role==='student'?'Roll number':'Username'});
+  const go=()=>{const u=$('#lu').value.trim(),p=$('#lp').value;
+    if(role==='faculty'&&u.toLowerCase()==='faculty'&&p==='admin123'){user={role:'faculty'};tab='dash';render();return}
+    const s=role==='student'&&DB.students.find(x=>x.roll.toLowerCase()===u.toLowerCase());
+    if(s&&p==='student123'){user={role:'student',id:s.id};render();return}
+    $('#er').textContent='Wrong ID or password. Check the demo logins below.';$('#er').hidden=false};
+  $('#go').onclick=go;$('#lp').onkeydown=e=>{if(e.key==='Enter')go()};
+};
+V.me=()=>{
+  const s=SS().find(x=>x.id===user.id);
+  if(!s){user=null;render();return}
+  const items=SUBJ.map(x=>({l:sh(x),full:x,v:s.sub[x].t?s.sub[x].a/s.sub[x].t*100:0}));
+  const ab=absences().filter(a=>a.s.id===s.id).reverse();
+  $('#view').innerHTML=`<div class="card" style="border-left:5px solid ${colr(s.pct)};margin-bottom:14px"><h3 style="font-size:24px;margin:0">Hello, ${esc(s.name)}</h3><p class="note" style="margin:4px 0 0">${esc(s.roll)}, Year ${esc(s.year)}, ${esc(s.email)}</p></div>
+  <div class="grid kpis">
+   <div class="card kpi" style="--c:${colr(s.pct)}"><b>${s.pct.toFixed(1)}%</b><span>Your attendance, ${lab(s.pct)}</span></div>
+   <div class="card kpi"><b>${s.P}</b><span>Classes present</span></div>
+   <div class="card kpi" style="--c:var(--amb)"><b>${s.L}</b><span>Times late</span></div>
+   <div class="card kpi" style="--c:var(--red)"><b>${s.A}</b><span>Classes absent</span></div>
+   <div class="card kpi" style="--c:var(--blue)"><b>${s.need}</b><span>${s.need?'Classes to attend in a row to reach '+DB.thr+'%':'You meet the '+DB.thr+'% requirement'}</span></div></div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>Your attendance score</h3>${gauge(s.pct)}</div>
+   <div class="card"><h3>Your subject radar</h3>${radar(items)}</div>
+   <div class="card" style="grid-column:1/-1"><h3>Subject-wise attendance and faculty</h3><div class="scroll"><table><thead><tr><th>Subject</th><th>Faculty</th><th>Attended</th><th>Attendance</th></tr></thead><tbody>${items.map(it=>`<tr><td>${esc(it.full)}</td><td>${esc(DB.fac[it.full]||'')}</td><td>${s.sub[it.full].a} of ${s.sub[it.full].t}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="meter"><i style="width:${it.v}%;background:${colr(it.v)}"></i></div>${it.v.toFixed(0)}%</div></td></tr>`).join('')}</tbody></table></div></div>
+   <div class="card" style="grid-column:1/-1"><h3>Your recent absences</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Subject</th><th>Informed</th><th>Reason recorded</th></tr></thead><tbody>${ab.slice(0,10).map(a=>`<tr><td>${a.d}</td><td>${esc(DB.rec[a.d].subject)}</td><td><span class="badge ${fst(a.f)[1]}">${fst(a.f)[0]}</span></td><td>${esc(a.f.reason||'Not recorded')}</td></tr>`).join('')||'<tr><td colspan="4">No absences. Keep it up.</td></tr>'}</tbody></table></div></div></div>`;
+};
+V.dash=()=>{
+  const st=SS(),ds=dates(),avg=st.length?st.reduce((a,s)=>a+s.pct,0)/st.length:0,ab=absences();
+  const risk=st.filter(s=>s.pct<DB.thr).length,last=ds[ds.length-1];
+  const inf=ab.filter(a=>a.f.inf==='yes').length,pend=ab.filter(a=>a.f.inf!=='yes'&&a.f.call!=='answered').length;
+  const rc={};ab.forEach(a=>{const k=a.f.reason||'No reason given';rc[k]=(rc[k]||0)+1});
+  const pal=['var(--blue)','var(--teal)','var(--amb)','#9b5de5','var(--red)'];
+  const tp=st.reduce((a,s)=>a+s.P,0),tl=st.reduce((a,s)=>a+s.L,0),ta=st.reduce((a,s)=>a+s.A,0);
+  $('#view').innerHTML=`<div class="grid kpis">
+   <div class="card kpi"><b>${st.length}</b><span>Students enrolled</span></div>
+   <div class="card kpi" style="--c:var(--blue)"><b>${avg.toFixed(1)}%</b><span>Average attendance</span></div>
+   <div class="card kpi" style="--c:var(--red)"><b>${risk}</b><span>Below ${DB.thr}% threshold</span></div>
+   <div class="card kpi" style="--c:var(--amb)"><b>${last?dayPct(last).toFixed(0):0}%</b><span>Present on latest day</span></div>
+   <div class="card kpi" style="--c:var(--red)"><b>${pend}</b><span>Absences needing follow-up of ${ab.length}</span></div>
+   <div class="card kpi"><b>${ab.length?Math.round(inf/ab.length*100):0}%</b><span>Absences informed in advance</span></div></div>
+  <div class="grid two" style="margin-top:14px">
+   <div class="card"><h3>Overall attendance score</h3>${gauge(avg)}</div>
+   <div class="card"><h3>Subject radar</h3>${radar(subjAvg())}</div>
+   <div class="card" style="grid-column:1/-1"><h3>Attendance champions</h3>${podium(st)}</div>
+   <div class="card"><h3>Daily attendance trend</h3><div class="scroll">${lineChart(ds.map(dayPct),ds)}</div></div>
+   <div class="card"><h3>Attendance split</h3>${donut([{v:tp,c:'var(--teal)',l:'Present'},{v:tl,c:'var(--amb)',l:'Late'},{v:ta,c:'var(--red)',l:'Absent'}],(tp+tl+ta?Math.round((tp+tl)/(tp+tl+ta)*100):0)+'%')}</div>
+   <div class="card"><h3>Subject-wise average</h3><div class="scroll">${barChart(subjAvg())}</div></div>
+   <div class="card"><h3>Reasons for absence</h3>${donut(Object.entries(rc).map(([k,v],i)=>({v,l:k,c:pal[i%5]})),ab.length)}</div>
+   <div class="card" style="grid-column:1/-1"><h3>12 students with the lowest attendance</h3><div class="scroll">${barChart([...st].sort((a,b)=>a.pct-b.pct).slice(0,12).map(s=>({l:s.name.split(' ')[0]+' '+s.name.split(' ')[1][0],v:s.pct,full:s.name})),220)}</div></div>
+   <div class="card"><h3>How attendance is spread</h3><div class="scroll">${countBars(st)}</div></div>
+   <div class="card"><h3>Average by year</h3><div class="scroll">${barChart(['1','2','3','4'].map(y=>{const g=st.filter(s=>s.year===y);return{l:'Year '+y,full:'Year '+y,v:g.length?g.reduce((a,s)=>a+s.pct,0)/g.length:0}}))}</div></div>
+   <div class="card" style="grid-column:1/-1"><h3>Class calendar</h3><div class="cal">${ds.map(d=>`<div style="background:hsl(${Math.max(0,Math.min(120,(dayPct(d)-40)*2))} 62% 38%)" title="${d}, ${DB.rec[d].subject}, ${dayPct(d).toFixed(0)}% present">${d.slice(8)}<small>${sh(DB.rec[d].subject)}</small></div>`).join('')}</div><p class="note">Each square is a class day with its subject. Green means high turnout, red means low. Hover for details.</p></div></div>
+  <p class="note">The dashed amber line marks the ${DB.thr}% threshold. Change it under Risk and export.</p>`;
+};
+V.mark=()=>{
+  const ds=dates();if(!markDate)markDate=ds[ds.length-1]||fmt(new Date());
+  const rec=DB.rec[markDate]||{subject:SUBJ[0],marks:{}};
+  $('#view').innerHTML=`<div class="card"><div class="row">
+   <label>Date <input type="date" id="md" value="${markDate}"></label>
+   <label>Subject <select id="ms">${SUBJ.map(s=>`<option value="${s}" ${s===rec.subject?'selected':''}>${s} (${esc(DB.fac[s]||'')})</option>`).join('')}</select></label>
+   <button class="btn ghost sm" id="allp">Mark all present</button><button class="btn" id="sv">Save attendance</button></div>
+   <div class="scroll"><table><thead><tr><th>Roll</th><th>Name</th><th>Status</th></tr></thead><tbody>
+   ${DB.students.map(s=>`<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td><div class="seg" data-id="${s.id}">${['P','L','A'].map(k=>`<button class="${k}${rec.marks[s.id]===k?' on':''}" data-k="${k}" title="${{P:'Present',L:'Late',A:'Absent'}[k]}">${k}</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>
+   <p class="note">P = present, L = late (counts as present), A = absent. After saving, absentees open in the follow-up screen.</p></div>`;
+  const cur={...rec.marks};
+  $('#md').onchange=e=>{markDate=e.target.value;V.mark()};
+  document.querySelectorAll('.seg').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur[sg.dataset.id]=b.dataset.k;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}));
+  $('#allp').onclick=()=>{DB.students.forEach(s=>cur[s.id]='P');document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.k==='P'))};
+  $('#sv').onclick=()=>{const m=DB.students.filter(s=>!cur[s.id]).length;if(m){toast(m+' student(s) still unmarked');return}
+    const old=DB.rec[markDate]||{};DB.rec[markDate]={subject:$('#ms').value,marks:cur,follow:old.follow||{}};
+    const na=Object.values(cur).filter(x=>x==='A').length;save();
+    if(na){absDate=markDate;tab='abs';render();toast('Saved. Record follow-up for '+na+' absentee(s).')}else toast('Attendance saved for '+markDate)};
+};
+V.abs=()=>{
+  const ad=dates().filter(d=>Object.values(DB.rec[d].marks).includes('A')).reverse();
+  if(!ad.length){$('#view').innerHTML='<div class="card">No absences recorded yet. Mark attendance first.</div>';return}
+  if(!ad.includes(absDate))absDate=ad[0];
+  const r=DB.rec[absDate],list=DB.students.filter(s=>r.marks[s.id]==='A').map(s=>({s,f:gf(r,s.id)}));
+  const inf=list.filter(x=>x.f.inf==='yes').length,ans=list.filter(x=>x.f.inf!=='yes'&&x.f.call==='answered').length,bad=list.length-inf-ans;
+  const opt=(arr,v)=>arr.map(([k,n])=>`<option value="${k}" ${k===v?'selected':''}>${n}</option>`).join('');
+  $('#view').innerHTML=`<div class="card"><div class="row">
+   <label>Date <select id="ad">${ad.map(d=>`<option ${d===absDate?'selected':''} value="${d}">${d} (${DB.rec[d].subject}, ${esc(DB.fac[DB.rec[d].subject]||'')})</option>`).join('')}</select></label>
+   <span class="badge ok">${inf} informed</span><span class="badge warn">${ans} parent answered</span><span class="badge bad">${bad} need action</span></div>
+   <div class="scroll"><table><thead><tr><th>Student</th><th>Parent</th><th>Informed before?</th><th>Parent call</th><th>Reason</th><th>Note</th><th>Status</th></tr></thead><tbody>
+   ${list.map(({s,f})=>{const [t,c]=fst(f);return`<tr><td>${esc(s.name)}<br><span class="note">${esc(s.roll)} · ${esc(s.phone)}</span></td>
+    <td>${esc(s.parent)}<br><a href="tel:${esc(s.pphone)}">${esc(s.pphone)}</a></td>
+    <td><select data-id="${s.id}" data-k="inf">${opt([['yes','Yes, informed'],['no','No']],f.inf)}</select></td>
+    <td><select data-id="${s.id}" data-k="call" ${f.inf==='yes'?'disabled':''}>${opt([['none','Not called'],['answered','Parent answered'],['noans','No answer']],f.call)}</select></td>
+    <td><select data-id="${s.id}" data-k="reason"><option value="">Select reason</option>${REASONS.map(x=>`<option ${x===f.reason?'selected':''}>${x}</option>`).join('')}</select></td>
+    <td><input data-id="${s.id}" data-k="note" value="${esc(f.note)}" placeholder="What they said"></td>
+    <td><span class="badge ${c}">${t}</span></td></tr>`}).join('')}</tbody></table></div>
+   <p class="note">If the absence was not informed, call the parent and record the outcome and the reason given. Changes save automatically.</p></div>`;
+  $('#ad').onchange=e=>{absDate=e.target.value;V.abs()};
+  $('#view').querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{gf(r,el.dataset.id)[el.dataset.k]=el.value;save();V.abs()});
+};
+V.stud=()=>{
+  let st=SS().filter(s=>(s.name+s.roll).toLowerCase().includes(q.toLowerCase()));
+  st.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='pct'?a.pct-b.pct:a.roll.localeCompare(b.roll));
+  const F=[['name','Full name'],['roll','Roll number'],['year','Year'],['phone','Student phone'],['email','Email'],['parent','Parent name'],['pphone','Parent phone']];
+  const s0=sel&&SS().find(s=>s.id===sel);
+  let detail='';
+  if(s0){const hist=absences().filter(a=>a.s.id===s0.id).reverse().slice(0,6);
+    detail=`<div class="card" style="margin-bottom:14px;border-left:5px solid ${colr(s0.pct)}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(s0.name)} <span class="badge ${cls(s0.pct)}">${s0.pct.toFixed(1)}% · ${lab(s0.pct)}</span></h3><button class="btn ghost sm" id="cl">Close</button></div>
+    <div class="det">${F.map(([k,n])=>`<label>${n}<input data-f="${k}" value="${esc(s0[k])}"></label>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn sm" id="sd">Save details</button></div>
+    <h3>Subject-wise attendance</h3>${SUBJ.map(x=>{const v=s0.sub[x].t?s0.sub[x].a/s0.sub[x].t*100:0;return`<div style="display:flex;gap:10px;align-items:center;margin:4px 0"><span style="width:130px">${x}</span><div class="meter" style="flex:1"><i style="width:${v}%;background:${colr(v)}"></i></div><b>${v.toFixed(0)}%</b></div>`}).join('')}
+    <h3 style="margin-top:12px">Recent absences</h3>${hist.length?hist.map(a=>`<div class="note">${a.d} (${DB.rec[a.d].subject}): ${fst(a.f)[0]}${a.f.reason?', '+esc(a.f.reason):''}</div>`).join(''):'<div class="note">No absences.</div>'}</div>`}
+  $('#view').innerHTML=detail+`<div class="card"><div class="row">
+   <input id="q" placeholder="Search name or roll" value="${esc(q)}">
+   <label>Sort <select id="so"><option value="pct" ${sort==='pct'?'selected':''}>Lowest attendance first</option><option value="name" ${sort==='name'?'selected':''}>Name</option><option value="roll" ${sort==='roll'?'selected':''}>Roll number</option></select></label></div>
+   <div class="scroll"><table><thead><tr><th>Roll</th><th>Name</th><th>Year</th><th>Student phone</th><th>Parent phone</th><th>Attendance</th><th>Status</th><th></th></tr></thead><tbody>
+   ${st.map(s=>`<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.year)}</td><td>${esc(s.phone)}</td><td>${esc(s.pphone)}</td>
+    <td><div style="display:flex;gap:8px;align-items:center"><div class="meter"><i style="width:${s.pct}%;background:${colr(s.pct)}"></i></div>${s.pct.toFixed(1)}%</div></td>
+    <td><span class="badge ${cls(s.pct)}">${lab(s.pct)}</span></td>
+    <td><button class="btn ghost sm" data-v="${s.id}">Details</button> <button class="btn ghost sm" data-del="${s.id}">Remove</button></td></tr>`).join('')||'<tr><td colspan="8">No students match. Clear the search or add one below.</td></tr>'}</tbody></table></div></div>
+   <div class="card" style="margin-top:14px"><h3>Add a student</h3><div class="det">${F.map(([k,n])=>`<label>${n}<input id="n_${k}"></label>`).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="btn" id="add">Add student</button></div></div>`;
+  $('#q').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;V.stud();$('#q').focus();$('#q').setSelectionRange(p,p)};
+  $('#so').onchange=e=>{sort=e.target.value;V.stud()};
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sel=+b.dataset.v;V.stud();scrollTo(0,0)});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const id=+b.dataset.del;DB.students=DB.students.filter(s=>s.id!==id);Object.values(DB.rec).forEach(r=>{delete r.marks[id];if(r.follow)delete r.follow[id]});if(sel===id)sel=null;save();V.stud();toast('Student removed')});
+  if(s0){$('#cl').onclick=()=>{sel=null;V.stud()};
+    $('#sd').onclick=()=>{const t=DB.students.find(x=>x.id===sel);document.querySelectorAll('[data-f]').forEach(i=>t[i.dataset.f]=i.value.trim());save();V.stud();toast('Details saved')}}
+  $('#add').onclick=()=>{const o={};F.forEach(([k])=>o[k]=$('#n_'+k).value.trim());
+    if(!o.name||!o.roll){toast('Enter at least a name and roll number');return}
+    if(DB.students.some(s=>s.roll===o.roll)){toast('That roll number already exists');return}
+    DB.students.push({id:DB.nid++,...o});save();V.stud();toast('Student added')};
+};
+V.subj=()=>{
+  const sa=subjAvg(),st=SS();
+  const hue=p=>Math.max(0,Math.min(120,(p-40)*2));
+  $('#view').innerHTML=`<div class="grid kpis">${sa.map(x=>{const below=st.filter(s=>s.sub[x.full].t&&s.sub[x.full].a/s.sub[x.full].t*100<DB.thr).length;return`<div class="card kpi" style="--c:${colr(x.v)}"><b>${x.v.toFixed(1)}%</b><span>${x.full} (${esc(DB.fac[x.full]||'')}): ${x.n} sessions, ${below} below ${DB.thr}%</span></div>`}).join('')}</div>
+  <div class="grid two" style="margin-top:14px"><div class="card"><h3>Average attendance by subject</h3><div class="scroll">${barChart(sa)}</div></div>
+  <div class="card"><h3>Faculty and attendance</h3><div class="scroll"><table><thead><tr><th>Subject</th><th>Faculty</th><th>Sessions</th><th>Average</th></tr></thead><tbody>${sa.map(x=>`<tr><td>${esc(x.full)}</td><td><input data-fac="${esc(x.full)}" value="${esc(DB.fac[x.full]||'')}"></td><td>${x.n}</td><td><span class="badge ${cls(x.v)}">${x.v.toFixed(1)}%</span></td></tr>`).join('')}</tbody></table></div><p class="note">Edit a faculty name and click outside the box to save.</p></div></div>
+  <div class="card" style="margin-top:14px"><h3>Student by subject heatmap</h3><div class="scroll"><table class="heat"><thead><tr><th>Student</th>${SUBJ.map(x=>`<th style="text-align:center">${sh(x)}</th>`).join('')}<th style="text-align:center">Overall</th></tr></thead><tbody>
+  ${st.map(s=>`<tr><td>${esc(s.name)}</td>${SUBJ.map(x=>{const v=s.sub[x].t?s.sub[x].a/s.sub[x].t*100:0;return`<td style="background:hsl(${hue(v)} 62% 38%)">${v.toFixed(0)}%</td>`}).join('')}<td style="background:hsl(${hue(s.pct)} 62% 38%)">${s.pct.toFixed(0)}%</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Green cells are healthy, red cells show subjects where a student is falling behind.</p></div>`;
+  document.querySelectorAll('[data-fac]').forEach(i=>i.onchange=()=>{DB.fac[i.dataset.fac]=i.value.trim();save();toast('Faculty saved')});
+};
+V.risk=()=>{
+  const st=SS(),risk=st.filter(s=>s.pct<DB.thr).sort((a,b)=>a.pct-b.pct);
+  const csv='roll,name,year,student phone,parent phone,present,late,absent,percent,status\n'+st.map(s=>[s.roll,'"'+s.name+'"',s.year,s.phone,s.pphone,s.P,s.L,s.A,s.pct.toFixed(1),lab(s.pct)].join(',')).join('\n');
+  $('#view').innerHTML=`<div class="card"><div class="row"><label>Minimum attendance required: <b id="tv">${DB.thr}%</b> <input type="range" id="th" min="50" max="95" value="${DB.thr}"></label></div>
+   <p class="note">${risk.length?risk.length+' of '+st.length+' students are below the threshold.':'Every student meets the threshold.'}</p>
+   <div class="scroll"><table><thead><tr><th>Student</th><th>Attendance</th><th>Absences</th><th>Classes to attend in a row to recover</th></tr></thead><tbody>
+   ${risk.map(s=>`<tr><td>${esc(s.name)} <span class="note">${esc(s.roll)}</span></td><td><span class="badge ${cls(s.pct)}">${s.pct.toFixed(1)}%</span></td><td>${s.A}</td><td>${s.need}</td></tr>`).join('')||'<tr><td colspan="4">No students at risk.</td></tr>'}</tbody></table></div></div>
+   <div class="card" style="margin-top:14px"><h3>Export report</h3><p class="note">Copy this CSV into Excel or Google Sheets.</p>
+   <textarea id="csv" readonly style="width:100%;min-height:110px;font:13px ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px">${esc(csv)}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn" id="cp">Copy CSV</button><button class="btn ghost" id="rs">Reset to sample data</button></div></div>`;
+  $('#th').oninput=e=>{DB.thr=+e.target.value;$('#tv').textContent=DB.thr+'%'};
+  $('#th').onchange=()=>{save();V.risk()};
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(csv);toast('CSV copied')}catch(e){$('#csv').select();toast('Press Ctrl+C to copy')}};
+  $('#rs').onclick=()=>{if(confirm('Replace all data with the sample data?')){DB=seed();save();markDate=absDate=sel=null;V.risk();toast('Sample data restored')}};
+};
+render();
+</script>
+</body>
+</html>
